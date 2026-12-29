@@ -1,0 +1,6 @@
+{
+  "name": "نبض التداول",
+  "description": "تطبيق تداول تجريبي وتحليل أسواق بالذكاء الاصطناعي مع متابعة المحفظة وإشارات فنية فورية",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

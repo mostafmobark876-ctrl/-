@@ -1,0 +1,188 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User virtual portfolio balance, watchlist, and risk management preferences.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase Auth UID matching document ID."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name shown in the trader profile."
+        },
+        "cashBalance": {
+          "type": "number",
+          "description": "Available virtual USD balance for paper trading."
+        },
+        "initialBalance": {
+          "type": "number",
+          "description": "Starting virtual USD balance used to compute total return."
+        },
+        "maxRiskPerTradePct": {
+          "type": "number",
+          "description": "Maximum acceptable equity risk percentage per single trade (0.25 to 10.0)."
+        },
+        "maxDailyLossPct": {
+          "type": "number",
+          "description": "Maximum acceptable daily drawdown percentage (1.0 to 25.0)."
+        },
+        "defaultRiskRewardRatio": {
+          "type": "number",
+          "description": "Target reward-to-risk ratio multiplier for automatic Take-Profit suggestion."
+        },
+        "atrStopMultiplier": {
+          "type": "number",
+          "description": "Volatility ATR multiplier used for automatic Stop-Loss placement."
+        },
+        "riskProfile": {
+          "type": "string",
+          "enum": ["CONSERVATIVE", "BALANCED", "AGGRESSIVE"],
+          "description": "Overall trader risk tolerance preset."
+        },
+        "watchlistIds": {
+          "type": "array",
+          "description": "Bounded list of CoinGecko asset IDs tracked on the watchlist."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp written with FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "cashBalance",
+        "initialBalance",
+        "maxRiskPerTradePct",
+        "maxDailyLossPct",
+        "defaultRiskRewardRatio",
+        "atrStopMultiplier",
+        "riskProfile",
+        "watchlistIds",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TradePosition": {
+      "title": "TradePosition",
+      "description": "Open or closed paper trade position with volatility-based stop-loss and take-profit parameters.",
+      "type": "object",
+      "properties": {
+        "symbol": { "type": "string", "description": "Ticker symbol such as BTC, ETH, SOL." },
+        "assetId": { "type": "string", "description": "CoinGecko asset identifier." },
+        "assetName": { "type": "string", "description": "Human-readable asset name." },
+        "side": { "type": "string", "enum": ["LONG", "SHORT"], "description": "Trade direction." },
+        "status": {
+          "type": "string",
+          "enum": ["OPEN", "CLOSED_MANUAL", "CLOSED_SL", "CLOSED_TP"],
+          "description": "Lifecycle status of the position."
+        },
+        "entryPrice": { "type": "number", "description": "Entry execution price in USD." },
+        "quantity": { "type": "number", "description": "Asset quantity executed." },
+        "notionalValue": { "type": "number", "description": "Total USD value of the position at entry." },
+        "stopLossPrice": { "type": "number", "description": "Stop-Loss price level." },
+        "takeProfitPrice": { "type": "number", "description": "Take-Profit price level." },
+        "riskAmountUsd": { "type": "number", "description": "Maximum USD loss if Stop-Loss triggers." },
+        "riskPctOfEquity": { "type": "number", "description": "Percent of portfolio equity risked." },
+        "riskRewardRatio": { "type": "number", "description": "Reward-to-Risk ratio of the setup." },
+        "volatilityPct": { "type": "number", "description": "Estimated asset volatility percentage at entry." },
+        "atrValue": { "type": "number", "description": "Estimated ATR value in USD at entry." },
+        "exitPrice": { "type": "number", "description": "Closing price in USD when closed." },
+        "realizedPnl": { "type": "number", "description": "Realized profit or loss in USD when closed." },
+        "notes": { "type": "string", "description": "Optional trade rationale or AI note." },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Entry timestamp written with FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Update timestamp written with FieldValue.serverTimestamp()."
+        },
+        "closedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Closing timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "symbol",
+        "assetId",
+        "assetName",
+        "side",
+        "status",
+        "entryPrice",
+        "quantity",
+        "notionalValue",
+        "stopLossPrice",
+        "takeProfitPrice",
+        "riskAmountUsd",
+        "riskPctOfEquity",
+        "riskRewardRatio",
+        "volatilityPct",
+        "atrValue",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AiSignal": {
+      "title": "AiSignal",
+      "description": "Saved Gemini AI market analysis and structured trade recommendation.",
+      "type": "object",
+      "properties": {
+        "assetId": { "type": "string" },
+        "symbol": { "type": "string" },
+        "action": { "type": "string", "enum": ["BUY", "SELL", "HOLD"] },
+        "confidence": { "type": "integer", "description": "Confidence percentage from 0 to 100." },
+        "summary": { "type": "string", "description": "Arabic technical analysis summary." },
+        "suggestedEntry": { "type": "number" },
+        "suggestedStopLoss": { "type": "number" },
+        "suggestedTakeProfit": { "type": "number" },
+        "volatilityLevel": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH", "EXTREME"] },
+        "riskNote": { "type": "string", "description": "Arabic risk management advisory note." },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "assetId",
+        "symbol",
+        "action",
+        "confidence",
+        "summary",
+        "suggestedEntry",
+        "suggestedStopLoss",
+        "suggestedTakeProfit",
+        "volatilityLevel",
+        "riskNote",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile containing portfolio balance, risk rules, and watchlist."
+    },
+    "/users/{userId}/positions/{positionId}": {
+      "schema": { "$ref": "#/entities/TradePosition" },
+      "description": "User-scoped subcollection of open and closed paper trade positions."
+    },
+    "/users/{userId}/ai_signals/{signalId}": {
+      "schema": { "$ref": "#/entities/AiSignal" },
+      "description": "User-scoped subcollection of saved AI trading signals and risk analyses."
+    }
+  }
+}
